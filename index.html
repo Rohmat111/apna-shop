@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Special Offers - Admin Panel</title>
+    <title> Special Offers - Exclusive Deals</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
 
         :root {
+            /* Light Mode */
             --bg-light: #e0e5ec;
             --text-dark: #333;
             --text-light: #f1f1f1;
@@ -16,6 +17,40 @@
             --blue-accent: #61dafb;
             --orange-accent: #ffb74d;
             --pink-accent: #ff4081;
+            --card-bg: #e0e5ec;
+            --icon-color: #666;
+            --top-bar-bg: #e0e5ec;
+            --search-bg: #dbe2e9;
+            --search-shadow: inset 2px 2px 5px #c3c7cc, inset -5px -5px 10px #f0f5fa;
+            --search-text: #555;
+            --filter-btn-bg: #e0e5ec;
+            --filter-btn-text: #555;
+            --filter-btn-active-bg: linear-gradient(145deg, #61dafb, #4CAF50);
+            --filter-btn-active-text: #fff;
+            --product-image-border: #f0f2f5;
+        }
+
+        [data-theme="dark"] {
+            /* Dark Mode */
+            --bg-light: #2c2f33;
+            --text-dark: #ecf0f1;
+            --text-light: #2c2f33;
+            --soft-shadow-light: -7px -7px 15px rgba(40, 42, 45, 0.7), 7px 7px 15px rgba(0, 0, 0, 0.6);
+            --soft-shadow-pressed: inset -3px -3px 7px rgba(40, 42, 45, 0.5), inset 3px 3px 7px rgba(0, 0, 0, 0.5);
+            --blue-accent: #00bcd4; /* Brighter blue for dark mode */
+            --orange-accent: #ff9800;
+            --pink-accent: #e91e63;
+            --card-bg: #36393e;
+            --icon-color: #ddd;
+            --top-bar-bg: #2c2f33;
+            --search-bg: #222426;
+            --search-shadow: inset 2px 2px 5px #1a1c1e, inset -5px -5px 10px #303336;
+            --search-text: #ccc;
+            --filter-btn-bg: #36393e;
+            --filter-btn-text: #ccc;
+            --filter-btn-active-bg: linear-gradient(145deg, #00bcd4, #009688);
+            --filter-btn-active-text: #fff;
+            --product-image-border: #2c2f33;
         }
 
         body {
@@ -23,330 +58,387 @@
             background-color: var(--bg-light);
             color: var(--text-dark);
             margin: 0;
-            padding: 20px;
+            padding: 20px 0;
             display: flex;
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
             box-sizing: border-box;
-            transition: background-color 0.3s, color 0.3s;
+            transition: background-color 0.5s, color 0.5s;
         }
 
         .container {
-            background-color: var(--bg-light);
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: var(--soft-shadow-light);
-            max-width: 900px;
             width: 100%;
-            margin-bottom: 20px;
+            max-width: 1000px;
+            padding: 0 20px;
             box-sizing: border-box;
+            margin-bottom: 30px;
+        }
+        
+        @keyframes pulse-glow-text {
+            0% {
+                transform: scale(1);
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            }
+            50% {
+                transform: scale(1.03);
+                text-shadow: 3px 3px 8px rgba(0,0,0,0.4), 0 0 10px var(--orange-accent);
+            }
+            100% {
+                transform: scale(1);
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            }
+        }
+        
+        @keyframes pulse-glow-button {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.03);
+            }
+            100% {
+                transform: scale(1);
+            }
         }
 
-        h1, h2, h3 {
-            color: var(--text-dark);
+        h1.main-heading {
             text-align: center;
-            margin-bottom: 25px;
-            font-weight: 600;
+            font-size: 38px;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #ff4500, #ff8c00);
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: pulse-glow-text 4s ease-in-out infinite;
         }
 
-        .form-group {
-            margin-bottom: 20px;
+        /* Search Bar */
+        .search-bar {
+            margin-bottom: 30px;
+            position: relative;
+            width: 100%;
         }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-
-        input[type="text"],
-        input[type="email"],
-        input[type="password"],
-        textarea {
-            width: calc(100% - 20px);
-            padding: 12px;
+        .search-bar input {
+            width: calc(100% - 40px);
+            padding: 12px 20px 12px 50px;
             border: none;
-            border-radius: 12px;
-            background-color: var(--bg-light);
-            box-shadow: var(--soft-shadow-pressed);
+            border-radius: 15px;
+            background-color: var(--search-bg);
+            box-shadow: var(--search-shadow);
             font-family: 'Poppins', sans-serif;
             font-size: 16px;
-            color: var(--text-dark);
+            color: var(--search-text);
             outline: none;
             transition: box-shadow 0.3s;
         }
-
-        input[type="text"]:focus,
-        input[type="email"]:focus,
-        input[type="password"]:focus,
-        textarea:focus {
-            box-shadow: inset -1px -1px 3px #ffffff, inset 1px 1px 3px rgba(0, 0, 0, 0.1), 0 0 0 2px var(--blue-accent);
+        .search-bar input:focus {
+            box-shadow: inset -1px -1px 3px #ffffff, inset 1px 1px 3px rgba(0, 0, 0, 0.1), 0 0 0 2px var(--orange-accent);
         }
-
-        button {
-            padding: 12px 25px;
-            border: none;
-            border-radius: 12px;
-            background-color: var(--bg-light);
-            box-shadow: var(--soft-shadow-light);
-            font-family: 'Poppins', sans-serif;
-            font-size: 16px;
-            font-weight: 600;
-            color: var(--text-dark);
-            cursor: pointer;
-            outline: none;
-            transition: all 0.2s ease-in-out;
-            margin-right: 10px;
-            margin-bottom: 10px;
-        }
-
-        button:hover {
-            box-shadow: var(--soft-shadow-pressed);
-            color: var(--blue-accent);
-        }
-
-        button:active {
-            box-shadow: var(--soft-shadow-pressed);
-            transform: scale(0.98);
-        }
-
-        button.primary {
-            background: linear-gradient(145deg, var(--blue-accent), #4CAF50); /* Green for primary actions */
-            color: var(--text-light);
-            box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2), -5px -5px 10px rgba(255, 255, 255, 0.5);
-        }
-
-        button.primary:hover {
-            box-shadow: var(--soft-shadow-pressed);
-            background: linear-gradient(145deg, #4CAF50, var(--blue-accent));
-        }
-
-        button.delete {
-            background-color: #f44336; /* Red for delete */
-            color: var(--text-light);
-            box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2), -5px -5px 10px rgba(255, 255, 255, 0.5);
-        }
-
-        button.delete:hover {
-            box-shadow: var(--soft-shadow-pressed);
-            background-color: #d32f2f;
-        }
-
-        .logout-btn {
+        
+        /* UPDATED: CSS Search Icon */
+        .search-bar::before { /* The lens */
+            content: '';
             position: absolute;
-            top: 20px;
-            right: 20px;
-            padding: 10px 20px;
-            border-radius: 12px;
-            background-color: var(--bg-light);
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            border: 2.5px solid var(--icon-color);
+            border-radius: 50%;
+            transition: border-color 0.3s;
+        }
+
+        .search-bar::after { /* The handle */
+            content: '';
+            position: absolute;
+            left: 33px;
+            top: calc(50% + 7px);
+            width: 2.5px;
+            height: 8px;
+            background: var(--icon-color);
+            transform: rotate(-45deg);
+            transform-origin: top left;
+            transition: background-color 0.3s;
+        }
+
+        /* Slider Section */
+        .slider-section {
+            width: calc(100% - 40px);
+            max-width: 960px;
+            margin: 0 auto 30px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
             box-shadow: var(--soft-shadow-light);
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--text-dark);
-            cursor: pointer;
-            transition: all 0.2s ease-in-out;
-            z-index: 100;
-        }
-
-        .logout-btn:hover {
-            box-shadow: var(--soft-shadow-pressed);
-            color: var(--pink-accent);
-        }
-
-        #auth-section {
+            padding: 15px;
+            background-color: var(--card-bg);
+            min-height: 200px;
             display: flex;
-            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-wrapper {
+            display: flex;
+            width: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slider-image-container {
+            min-width: 100%;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
             align-items: center;
         }
 
-        #dashboard-section {
-            display: none;
+        .slider-image-container img {
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+            object-fit: contain;
+            border-radius: 15px;
+            box-shadow: var(--soft-shadow-pressed);
+            background-color: #f8f8f8;
         }
 
-        .section-title {
-            text-align: center;
-            font-size: 24px;
-            font-weight: 600;
-            margin-bottom: 30px;
-            color: var(--blue-accent);
-            text-shadow: 2px 2px 5px rgba(0,0,0,0.1);
-        }
-
-        .product-list, .slider-list {
+        /* Product Grid */
+        .product-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 25px;
-            margin-top: 30px;
+            width: 100%;
+            margin-top: 20px;
+            margin-bottom: 50px;
         }
 
-        .product-card, .slider-card {
-            background-color: var(--bg-light);
+        .product-card {
+            background-color: var(--card-bg);
+            padding: 20px;
             border-radius: 15px;
             box-shadow: var(--soft-shadow-light);
-            padding: 20px;
-            text-align: center;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
             align-items: center;
+            text-align: center;
             transition: all 0.2s ease-in-out;
+            min-height: 300px;
         }
 
-        .product-card:hover, .slider-card:hover {
+        .product-card:hover {
             box-shadow: inset -2px -2px 5px #ffffff, inset 2px 2px 5px rgba(0, 0, 0, 0.05);
             transform: translateY(-3px);
         }
 
-        .product-card img, .slider-card img {
+        .product-card img {
             max-width: 100%;
-            height: 150px;
+            height: 120px;
             object-fit: contain;
             border-radius: 10px;
             margin-bottom: 15px;
             box-shadow: inset -2px -2px 5px #ffffff, inset 2px 2px 5px rgba(0, 0, 0, 0.08);
             padding: 5px;
-            background-color: #f0f2f5;
+            background-color: var(--product-image-border);
         }
 
-        .product-card h3, .slider-card h3 {
+        .product-card h3 {
             font-size: 18px;
             margin: 10px 0;
             color: var(--text-dark);
+            flex-grow: 1;
             word-break: break-word;
         }
 
-        .product-card p, .slider-card p {
-            font-size: 14px;
-            color: #666;
-            margin-bottom: 15px;
-            word-break: break-word;
+        .product-card button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(145deg, #ff4500, #ff8c00); 
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.2s ease-in-out;
+            margin-top: 15px;
+            animation: pulse-glow-button 4s ease-in-out infinite;
         }
 
-        .card-actions button {
-            margin: 5px;
-            padding: 8px 15px;
-            font-size: 14px;
+        .product-card button:hover {
+            animation: none;
+            background: linear-gradient(145deg, #ff8c00, #ff4500);
+            transform: scale(0.98);
+        }
+        
+        .product-card button:active {
+            box-shadow: var(--soft-shadow-pressed);
+            transform: scale(0.95);
         }
 
-        .toast {
-            visibility: hidden;
-            min-width: 250px;
-            background-color: #333;
-            color: #fff;
-            text-align: center;
-            border-radius: 8px;
-            padding: 16px;
+        /* Theme Switcher */
+        .theme-switcher {
             position: fixed;
-            z-index: 1;
-            left: 50%;
-            bottom: 30px;
-            transform: translateX(-50%);
-            opacity: 0;
-            transition: opacity 0.3s, visibility 0.3s;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            top: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background-color: var(--bg-light);
+            border-radius: 50%;
+            box-shadow: var(--soft-shadow-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            z-index: 100;
+        }
+        .theme-switcher:hover {
+            box-shadow: var(--soft-shadow-pressed);
+        }
+        
+        /* UPDATED: CSS Sun/Moon Icon */
+        .theme-switcher::before {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            background-color: var(--icon-color);
         }
 
-        .toast.show {
-            visibility: visible;
-            opacity: 1;
+        [data-theme="dark"] .theme-switcher::before {
+            background-color: transparent;
+            transform: scale(0.8) rotate(-90deg);
+            box-shadow: inset -5px -5px 0 0 var(--icon-color);
         }
 
-        .toast.success { background-color: #4CAF50; }
-        .toast.error { background-color: #f44336; }
 
+        /* Mobile adjustments */
         @media (max-width: 768px) {
             body {
-                padding: 15px;
+                padding-top: 15px;
             }
             .container {
-                padding: 20px;
+                padding: 0 15px;
             }
-            .product-list, .slider-list {
-                grid-template-columns: 1fr;
+            h1.main-heading {
+                font-size: 28px;
+                margin-bottom: 20px;
             }
-            .logout-btn {
+            .search-bar input {
+                padding: 10px 15px 10px 45px;
+                font-size: 14px;
+            }
+            .search-bar::before {
+                left: 15px;
+                width: 14px;
+                height: 14px;
+            }
+            .search-bar::after {
+                left: 27px;
+                top: calc(50% + 6px);
+            }
+            .slider-section {
+                width: calc(100% - 30px);
+                padding: 10px;
+                min-height: 150px;
+            }
+            .slider-image-container img {
+                max-height: 250px;
+            }
+            .product-grid {
+                grid-template-columns: repeat(3, minmax(100px, 1fr));
+                gap: 15px;
+            }
+            .product-card {
+                padding: 15px;
+                min-height: 250px;
+            }
+            .product-card img {
+                height: 90px;
+            }
+            .product-card h3 {
+                font-size: 15px;
+            }
+            .product-card button {
+                padding: 10px 18px;
+                font-size: 14px;
+            }
+            .theme-switcher {
                 top: 15px;
                 right: 15px;
-                padding: 8px 15px;
+                width: 40px;
+                height: 40px;
+            }
+            .theme-switcher::before {
+                width: 20px;
+                height: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1.main-heading {
+                font-size: 24px;
+                margin-bottom: 15px;
+            }
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+            .product-card {
+                padding: 10px;
+                min-height: 200px;
+            }
+            .product-card img {
+                height: 70px;
+            }
+            .product-card h3 {
                 font-size: 13px;
+                margin: 5px 0;
+            }
+            .product-card button {
+                padding: 8px 12px;
+                font-size: 12px;
             }
         }
     </style>
 </head>
 <body>
-    <button id="logout-btn" class="logout-btn">Logout</button>
-    <div class="container" id="auth-section">
-        <h1>Admin Login</h1>
-        <div class="form-group">
-            <label for="admin-email">Email:</label>
-            <input type="email" id="admin-email" placeholder="Enter admin email" required>
-        </div>
-        <div class="form-group">
-            <label for="admin-password">Password:</label>
-            <input type="password" id="admin-password" placeholder="Enter password" required>
-        </div>
-        <button id="login-btn" class="primary">Login</button>
+    <div class="theme-switcher" id="theme-switcher">
+        <!-- UPDATED: Icon is now pure CSS, SVG removed -->
     </div>
 
-    <div class="container" id="dashboard-section">
-        <h1 class="section-title">Admin Dashboard</h1>
+    <div class="container">
+        <h1 class="main-heading">Amazon Special Offers</h1>
 
-        <div style="margin-bottom: 40px;">
-            <h2>Product Management</h2>
-            <div class="form-group">
-                <label for="product-name">Product Name:</label>
-                <input type="text" id="product-name" placeholder="Enter product name" required>
-            </div>
-            <div class="form-group">
-                <label for="product-image-url">Image URL:</label>
-                <input type="text" id="product-image-url" placeholder="Enter hosted image URL" required>
-            </div>
-            <div class="form-group">
-                <label for="product-button-label">Button Label:</label>
-                <input type="text" id="product-button-label" placeholder="e.g., Buy Now" required>
-            </div>
-            <div class="form-group">
-                <label for="product-button-url">Button URL:</label>
-                <input type="text" id="product-button-url" placeholder="e.g., https://amazon.in/product-link" required>
-            </div>
-            <button id="add-product-btn" class="primary">Add Product</button>
-            <button id="update-product-btn" style="display: none;">Update Product</button>
-            <button id="cancel-edit-product-btn" style="display: none;">Cancel Edit</button>
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <!-- UPDATED: Icon is now pure CSS, SVG removed -->
+            <input type="text" id="search-input" placeholder="Search products...">
+        </div>
 
-            <h3>Existing Products</h3>
-            <div id="product-list" class="product-list">
-                <!-- Products will be loaded here -->
+        <!-- Slider Section -->
+        <div class="slider-section">
+            <div class="slider-wrapper" id="slider-wrapper">
+                <!-- Slider images will be loaded here -->
             </div>
         </div>
 
-        <div>
-            <h2>Slider Management</h2>
-            <div class="form-group">
-                <label for="slider-image-url">Slider Image URL:</label>
-                <input type="text" id="slider-image-url" placeholder="Enter hosted image URL" required>
-            </div>
-            <div class="form-group">
-                <label for="slider-redirect-link">Redirect Link:</label>
-                <input type="text" id="slider-redirect-link" placeholder="Enter redirect URL" required>
-            </div>
-            <button id="add-slider-btn" class="primary">Add Slider</button>
-            <button id="update-slider-btn" style="display: none;">Update Slider</button>
-            <button id="cancel-edit-slider-btn" style="display: none;">Cancel Edit</button>
-
-            <h3>Existing Sliders</h3>
-            <div id="slider-list" class="slider-list">
-                <!-- Sliders will be loaded here -->
-            </div>
+        <!-- Product Display Section -->
+        <div id="product-grid" class="product-grid">
+            <!-- Products will be loaded here -->
         </div>
     </div>
-
-    <div id="toast" class="toast"></div>
 
     <!-- Firebase SDKs - Put your config here -->
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
 
     <script>
@@ -363,308 +455,126 @@
 
         // Initialize Firebase
         firebase.initializeApp(firebaseConfig);
-        const auth = firebase.auth();
         const database = firebase.database();
 
-        // UI Elements
-        const authSection = document.getElementById('auth-section');
-        const dashboardSection = document.getElementById('dashboard-section');
-        const adminEmailInput = document.getElementById('admin-email');
-        const adminPasswordInput = document.getElementById('admin-password');
-        const loginBtn = document.getElementById('login-btn');
-        const logoutBtn = document.getElementById('logout-btn');
+        // Theme Switcher
+        const themeSwitcher = document.getElementById('theme-switcher');
+        
+        // UPDATED: No need for the themeIcon element anymore
 
-        const productNameInput = document.getElementById('product-name');
-        const productImageUrlInput = document.getElementById('product-image-url');
-        const productButtonLabelInput = document.getElementById('product-button-label');
-        const productButtonUrlInput = document.getElementById('product-button-url');
-        const addProductBtn = document.getElementById('add-product-btn');
-        const updateProductBtn = document.getElementById('update-product-btn');
-        const cancelEditProductBtn = document.getElementById('cancel-edit-product-btn');
-        const productListDiv = document.getElementById('product-list');
-
-        const sliderImageUrlInput = document.getElementById('slider-image-url');
-        const sliderRedirectLinkInput = document.getElementById('slider-redirect-link');
-        const addSliderBtn = document.getElementById('add-slider-btn');
-        const updateSliderBtn = document.getElementById('update-slider-btn');
-        const cancelEditSliderBtn = document.getElementById('cancel-edit-slider-btn');
-        const sliderListDiv = document.getElementById('slider-list');
-
-        let editingProductId = null;
-        let editingSliderId = null;
-
-        // Toast Notification
-        function showToast(message, type = 'info') {
-            const toast = document.getElementById('toast');
-            toast.className = `toast show ${type}`;
-            toast.textContent = message;
-            setTimeout(() => {
-                toast.className = toast.className.replace('show', '');
-            }, 3000);
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            // UPDATED: No need to update an icon via JS, CSS handles it
         }
 
-        // --- Authentication ---
-        loginBtn.addEventListener('click', async () => {
-            const email = adminEmailInput.value;
-            const password = adminPasswordInput.value;
-
-            if (!email || !password) {
-                showToast('Please enter both email and password.', 'error');
-                return;
-            }
-
-            try {
-                await auth.signInWithEmailAndPassword(email, password);
-                showToast('Logged in successfully!', 'success');
-            } catch (error) {
-                showToast(`Login failed: ${error.message}`, 'error');
-                console.error('Login error:', error);
-            }
+        themeSwitcher.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            setTheme(newTheme);
         });
 
-        logoutBtn.addEventListener('click', async () => {
-            try {
-                await auth.signOut();
-                showToast('Logged out successfully!', 'info');
-            } catch (error) {
-                showToast(`Logout failed: ${error.message}`, 'error');
-                console.error('Logout error:', error);
-            }
+        // Load theme from localStorage on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light'; // Default to light
+            setTheme(savedTheme);
         });
 
-        auth.onAuthStateChanged(user => {
-            if (user) {
-                authSection.style.display = 'none';
-                dashboardSection.style.display = 'block';
-                logoutBtn.style.display = 'block';
-                loadProducts();
-                loadSliders();
+        // --- Slider Functionality ---
+        const sliderWrapper = document.getElementById('slider-wrapper');
+        let slideIndex = 0;
+        let slideInterval;
+
+        function renderSliders(sliders) {
+            sliderWrapper.innerHTML = '';
+            sliders.forEach(slide => {
+                const slideContainer = document.createElement('div');
+                slideContainer.className = 'slider-image-container';
+                slideContainer.innerHTML = `<a href="${slide.url}" target="_blank" rel="noopener noreferrer"><img src="${slide.image}" alt="Slider Image"></a>`;
+                sliderWrapper.appendChild(slideContainer);
+            });
+            if (sliders.length > 0) {
+                startAutoSlide(sliders.length);
             } else {
-                authSection.style.display = 'flex';
-                dashboardSection.style.display = 'none';
-                logoutBtn.style.display = 'none';
-                adminEmailInput.value = '';
-                adminPasswordInput.value = '';
+                sliderWrapper.innerHTML = '<p style="color: var(--text-dark); text-align: center; width: 100%;">No slider images available.</p>';
             }
+        }
+
+        function showSlide(index, totalSlides) {
+            if (totalSlides === 0) return;
+            slideIndex = (index + totalSlides) % totalSlides;
+            sliderWrapper.style.transform = `translateX(-${slideIndex * 100}%)`;
+        }
+
+        function startAutoSlide(totalSlides) {
+            clearInterval(slideInterval); // Clear any existing interval
+            if (totalSlides > 1) {
+                slideInterval = setInterval(() => {
+                    showSlide(slideIndex + 1, totalSlides);
+                }, 4000); // Change image every 4 seconds
+            }
+        }
+
+        // Fetch sliders from Firebase
+        database.ref('slider').on('value', (snapshot) => {
+            const slidersData = [];
+            snapshot.forEach((childSnapshot) => {
+                slidersData.push(childSnapshot.val());
+            });
+            // Shuffle sliders if more than 4, then take first 4, or just take all if 4 or less
+            let displaySliders = slidersData;
+            if (slidersData.length > 4) {
+                displaySliders = slidersData.sort(() => 0.5 - Math.random()).slice(0, 4);
+            }
+            renderSliders(displaySliders);
         });
 
-        // --- Product Management ---
-        addProductBtn.addEventListener('click', async () => {
-            const name = productNameInput.value.trim();
-            const image = productImageUrlInput.value.trim();
-            const buttonText = productButtonLabelInput.value.trim();
-            const buttonUrl = productButtonUrlInput.value.trim();
+        // --- Product Display and Search ---
+        const productGrid = document.getElementById('product-grid');
+        const searchInput = document.getElementById('search-input');
+        let allProducts = []; // Store all products fetched from Firebase
 
-            if (!name || !image || !buttonText || !buttonUrl) {
-                showToast('All product fields are required!', 'error');
+        function renderProducts(productsToDisplay) {
+            productGrid.innerHTML = '';
+            if (productsToDisplay.length === 0) {
+                productGrid.innerHTML = '<p style="color: var(--text-dark); text-align: center; grid-column: 1 / -1;">No products found matching your search.</p>';
                 return;
             }
 
-            try {
-                const newProductRef = database.ref('products').push();
-                await newProductRef.set({ name, image, buttonText, buttonUrl });
-                showToast('Product added successfully!', 'success');
-                clearProductForm();
-            } catch (error) {
-                showToast(`Failed to add product: ${error.message}`, 'error');
-                console.error('Add product error:', error);
-            }
-        });
-
-        updateProductBtn.addEventListener('click', async () => {
-            if (!editingProductId) return;
-
-            const name = productNameInput.value.trim();
-            const image = productImageUrlInput.value.trim();
-            const buttonText = productButtonLabelInput.value.trim();
-            const buttonUrl = productButtonUrlInput.value.trim();
-
-            if (!name || !image || !buttonText || !buttonUrl) {
-                showToast('All product fields are required!', 'error');
-                return;
-            }
-
-            try {
-                await database.ref(`products/${editingProductId}`).set({ name, image, buttonText, buttonUrl });
-                showToast('Product updated successfully!', 'success');
-                clearProductForm();
-                editingProductId = null;
-                addProductBtn.style.display = 'inline-block';
-                updateProductBtn.style.display = 'none';
-                cancelEditProductBtn.style.display = 'none';
-            } catch (error) {
-                showToast(`Failed to update product: ${error.message}`, 'error');
-                console.error('Update product error:', error);
-            }
-        });
-
-        cancelEditProductBtn.addEventListener('click', () => {
-            clearProductForm();
-            editingProductId = null;
-            addProductBtn.style.display = 'inline-block';
-            updateProductBtn.style.display = 'none';
-            cancelEditProductBtn.style.display = 'none';
-        });
-
-        function clearProductForm() {
-            productNameInput.value = '';
-            productImageUrlInput.value = '';
-            productButtonLabelInput.value = '';
-            productButtonUrlInput.value = '';
-        }
-
-        function loadProducts() {
-            database.ref('products').on('value', (snapshot) => {
-                productListDiv.innerHTML = '';
-                snapshot.forEach((childSnapshot) => {
-                    const productId = childSnapshot.key;
-                    const product = childSnapshot.val();
-
-                    const productCard = document.createElement('div');
-                    productCard.className = 'product-card';
-                    productCard.innerHTML = `
-                        <img src="${product.image}" alt="${product.name}">
-                        <h3>${product.name}</h3>
-                        <p>Button: "${product.buttonText}"</p>
-                        <p><small>URL: ${product.buttonUrl}</small></p>
-                        <div class="card-actions">
-                            <button onclick="editProduct('${productId}')">Edit</button>
-                            <button class="delete" onclick="deleteProduct('${productId}')">Delete</button>
-                        </div>
-                    `;
-                    productListDiv.appendChild(productCard);
-                });
+            productsToDisplay.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}">
+                    <h3>${product.name}</h3>
+                    <button onclick="window.open('${product.buttonUrl}', '_blank');">${product.buttonText}</button>
+                `;
+                productGrid.appendChild(productCard);
             });
         }
 
-        window.editProduct = (id) => {
-            database.ref(`products/${id}`).once('value', (snapshot) => {
-                const product = snapshot.val();
-                if (product) {
-                    productNameInput.value = product.name;
-                    productImageUrlInput.value = product.image;
-                    productButtonLabelInput.value = product.buttonText;
-                    productButtonUrlInput.value = product.buttonUrl;
-                    editingProductId = id;
-
-                    addProductBtn.style.display = 'none';
-                    updateProductBtn.style.display = 'inline-block';
-                    cancelEditProductBtn.style.display = 'inline-block';
-                }
+        // Fetch products from Firebase
+        database.ref('products').on('value', (snapshot) => {
+            allProducts = []; // Clear previous data
+            snapshot.forEach((childSnapshot) => {
+                allProducts.push(childSnapshot.val());
             });
-        };
+            renderProducts(allProducts); // Initial render of all products
+        });
 
-        window.deleteProduct = (id) => {
-            if (confirm('Are you sure you want to delete this product?')) {
-                database.ref(`products/${id}`).remove()
-                    .then(() => showToast('Product deleted successfully!', 'success'))
-                    .catch(error => showToast(`Failed to delete product: ${error.message}`, 'error'));
-            }
-        };
-
-        // --- Slider Management ---
-        addSliderBtn.addEventListener('click', async () => {
-            const image = sliderImageUrlInput.value.trim();
-            const url = sliderRedirectLinkInput.value.trim();
-
-            if (!image || !url) {
-                showToast('Both slider image URL and redirect link are required!', 'error');
-                return;
-            }
-
-            try {
-                const newSliderRef = database.ref('slider').push();
-                await newSliderRef.set({ image, url });
-                showToast('Slider added successfully!', 'success');
-                clearSliderForm();
-            } catch (error) {
-                showToast(`Failed to add slider: ${error.message}`, 'error');
-                console.error('Add slider error:', error);
+        // Search functionality
+        searchInput.addEventListener('input', () => {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            if (searchTerm === "") {
+                renderProducts(allProducts); // Show all products if search is empty
+            } else {
+                const filteredProducts = allProducts.filter(product =>
+                    product.name.toLowerCase().includes(searchTerm)
+                );
+                renderProducts(filteredProducts);
             }
         });
 
-        updateSliderBtn.addEventListener('click', async () => {
-            if (!editingSliderId) return;
-
-            const image = sliderImageUrlInput.value.trim();
-            const url = sliderRedirectLinkInput.value.trim();
-
-            if (!image || !url) {
-                showToast('Both slider image URL and redirect link are required!', 'error');
-                return;
-            }
-
-            try {
-                await database.ref(`slider/${editingSliderId}`).set({ image, url });
-                showToast('Slider updated successfully!', 'success');
-                clearSliderForm();
-                editingSliderId = null;
-                addSliderBtn.style.display = 'inline-block';
-                updateSliderBtn.style.display = 'none';
-                cancelEditSliderBtn.style.display = 'none';
-            } catch (error) {
-                showToast(`Failed to update slider: ${error.message}`, 'error');
-                console.error('Update slider error:', error);
-            }
-        });
-
-        cancelEditSliderBtn.addEventListener('click', () => {
-            clearSliderForm();
-            editingSliderId = null;
-            addSliderBtn.style.display = 'inline-block';
-            updateSliderBtn.style.display = 'none';
-            cancelEditSliderBtn.style.display = 'none';
-        });
-
-        function clearSliderForm() {
-            sliderImageUrlInput.value = '';
-            sliderRedirectLinkInput.value = '';
-        }
-
-        function loadSliders() {
-            database.ref('slider').on('value', (snapshot) => {
-                sliderListDiv.innerHTML = '';
-                snapshot.forEach((childSnapshot) => {
-                    const sliderId = childSnapshot.key;
-                    const slider = childSnapshot.val();
-
-                    const sliderCard = document.createElement('div');
-                    sliderCard.className = 'slider-card';
-                    sliderCard.innerHTML = `
-                        <img src="${slider.image}" alt="Slider Image">
-                        <p><small>URL: ${slider.url}</small></p>
-                        <div class="card-actions">
-                            <button onclick="editSlider('${sliderId}')">Edit</button>
-                            <button class="delete" onclick="deleteSlider('${sliderId}')">Delete</button>
-                        </div>
-                    `;
-                    sliderListDiv.appendChild(sliderCard);
-                });
-            });
-        }
-
-        window.editSlider = (id) => {
-            database.ref(`slider/${id}`).once('value', (snapshot) => {
-                const slider = snapshot.val();
-                if (slider) {
-                    sliderImageUrlInput.value = slider.image;
-                    sliderRedirectLinkInput.value = slider.url;
-                    editingSliderId = id;
-
-                    addSliderBtn.style.display = 'none';
-                    updateSliderBtn.style.display = 'inline-block';
-                    cancelEditSliderBtn.style.display = 'inline-block';
-                }
-            });
-        };
-
-        window.deleteSlider = (id) => {
-            if (confirm('Are you sure you want to delete this slider image?')) {
-                database.ref(`slider/${id}`).remove()
-                    .then(() => showToast('Slider deleted successfully!', 'success'))
-                    .catch(error => showToast(`Failed to delete slider: ${error.message}`, 'error'));
-            }
-        };
     </script>
 </body>
 </html>
